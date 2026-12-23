@@ -1,0 +1,16 @@
+# Kunci tanda tangan tidak pernah masuk repo
+keystore.jks
+KEYSTORE.txt
+
+# Hasil build
+build/
+dist/
+RUNI-Link-preview.html
+app/src/main/assets/index.html
+assets/themes2/
+assets/music.mp3
+
+# Lain-lain
+__pycache__/
+*.pyc
+.DS_Store
