@@ -22,7 +22,7 @@ tersimpan lokal di perangkat.
 
 APK siap pasang ada di halaman
 [Releases](https://github.com/hanjayas/runi-link/releases). Unduh file
-`RUNI-Link-v1.7.apk`, lalu pasang di Android (landscape, layar penuh).
+`RUNI-Link-v1.8.apk`, lalu pasang di Android (landscape, layar penuh).
 
 ## Cuplikan layar
 
@@ -58,6 +58,8 @@ APK siap pasang ada di halaman
   100% secara bawaan), tersimpan di perangkat.
 - **RUNI memandu** dengan enam pose dan komentar Bahasa Indonesia sepanjang
   permainan.
+- **Cek Update** di Pengaturan membuka halaman rilis GitHub di browser,
+  tanpa izin internet untuk aplikasinya.
 
 ## 24 tema ubin
 
@@ -108,7 +110,7 @@ Butuh Python 3 (Pillow, numpy, scipy), JDK 17, dan Android SDK
 ```bash
 python3 tools/extract_tiles.py   # potong sheet menjadi ubin
 python3 build-html.py            # hasil: RUNI-Link-preview.html
-./build.sh                       # hasil: dist/RUNI-Link-v1.7.apk
+./build.sh                       # hasil: dist/RUNI-Link-v1.8.apk
 ```
 
 `RUNI-Link-preview.html` bisa langsung dibuka di browser untuk mencoba.

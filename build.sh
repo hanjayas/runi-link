@@ -9,7 +9,7 @@ export PATH="$JAVA_HOME/bin:$PATH"
 SDK="${ANDROID_SDK:-$HOME/tools/android-sdk}"
 BT="$SDK/build-tools/35.0.0"
 JAR="$SDK/platforms/android-35/android.jar"
-OUT="dist/RUNI-Link-v1.7.apk"
+OUT="dist/RUNI-Link-v1.8.apk"
 mkdir -p build/gen build/classes dist
 python3 tools/extract_tiles.py
 python3 build-html.py

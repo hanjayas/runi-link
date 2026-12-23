@@ -205,6 +205,12 @@ input[type=range]{flex:1;accent-color:var(--coral);height:28px;cursor:pointer}
 @media (max-height:560px){
  #themeGrid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:7px}
  .tcard img{width:36px;height:36px}
+ #modalSettings .panel{padding:14px 22px}
+ #modalSettings h2{font-size:24px!important;margin-bottom:6px}
+ #modalSettings .tgl,#modalSettings .volrow{margin:4px 0}
+ #modalSettings .panel{width:min(560px,94vw)}
+ #modalSettings p{font-size:12px!important;margin:6px 0}
+ #modalSettings .btn{padding:8px 22px}
  .tcard{padding:6px 3px 4px;font-size:12px}
  #bebas h2{font-size:26px!important}
  #splashFloat img{width:42px;height:42px}
@@ -311,7 +317,8 @@ input[type=range]{flex:1;accent-color:var(--coral);height:28px;cursor:pointer}
   <input type="range" id="volMusic" min="0" max="100" step="5"><output id="volMusicOut"></output></div>
  <div class="volrow"><label for="volSfx">Volume efek</label>
   <input type="range" id="volSfx" min="0" max="100" step="5"><output id="volSfxOut"></output></div>
- <p style="font-size:13px;color:#8A5A33">RUNI Link — Onet Arunika, versi preview. Kemajuan tersimpan di perangkat ini.</p>
+ <div class="tgl">Pembaruan aplikasi <button class="btn small" id="btnUpdate">Cek Update</button></div>
+ <p style="font-size:13px;color:#8A5A33">RUNI Link — Onet Arunika v1.8. Kemajuan tersimpan di perangkat ini. Cek Update membuka halaman rilis GitHub di browser.</p>
  <button class="btn primary" data-close>Tutup</button>
 </div></div>
 
@@ -571,6 +578,7 @@ $('lbNext').onclick=()=>{lbPage++;renderBoard();};
 document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{bestLine();show('menu');});
 $('btnHow').onclick=()=>$('modalHow').classList.add('on');
 $('btnSettings').onclick=()=>$('modalSettings').classList.add('on');
+$('btnUpdate').onclick=()=>window.open('https://github.com/hanjayas/runi-link/releases/latest','_blank');
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('on'));
 $('swMusic').onclick=()=>{save.music=!save.music;persist();syncMusicUI();startMusic();};
 $('swSfx').onclick=()=>{save.sfx=!save.sfx;persist();syncMusicUI();sfx('sel');};

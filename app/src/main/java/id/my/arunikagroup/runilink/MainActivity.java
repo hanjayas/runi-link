@@ -7,6 +7,7 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.WebResourceRequest;
 import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
@@ -29,7 +30,25 @@ public class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
-        web.setWebViewClient(new WebViewClient());
+        web.setWebViewClient(new WebViewClient() {
+            // Tautan http(s) (mis. Cek Update) dibuka di browser, bukan di dalam game.
+            @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+                return openExternal(r.getUrl().toString());
+            }
+            @Override public boolean shouldOverrideUrlLoading(WebView v, String url) {
+                return openExternal(url);
+            }
+            private boolean openExternal(String url) {
+                if (url.startsWith("http://") || url.startsWith("https://")) {
+                    try {
+                        startActivity(new android.content.Intent(
+                                android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)));
+                    } catch (Exception ignored) { }
+                    return true;
+                }
+                return false;
+            }
+        });
         web.setBackgroundColor(0xFFF7D9B8);
         setContentView(web);
         if (b == null) web.loadUrl("file:///android_asset/index.html");
